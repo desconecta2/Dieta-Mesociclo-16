@@ -1,0 +1,2329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Dieta M16" />
+  <title>Dieta Mesociclo 16</title>
+  <!-- Icono SVG embebido para pantalla de inicio de iOS -->
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230b0f17'/%3E%3Ccircle cx='90' cy='90' r='58' fill='none' stroke='%2310b981' stroke-width='12'/%3E%3Ctext x='90' y='101' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-size='38' font-weight='800' fill='%23f8fafc' text-anchor='middle'%3EM16%3C/text%3E%3C/svg%3E" />
+  <style>
+    /* Variables de diseño (Tema oscuro por defecto) */
+    :root {
+      --bg: #0b0f17;
+      --surface: #141b29;
+      --surface-2: #1c2538;
+      --border: #27334d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --blue: #3b82f6;
+      --blue-soft: rgba(59, 130, 246, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.16);
+      --radius: 14px;
+    }
+
+    /* Variables para Tema Claro */
+    body.light {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #e2e8f0;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.12);
+      --blue: #2563eb;
+      --blue-soft: rgba(37, 99, 235, 0.12);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 88px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    /* Cabecera fija */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    h1 {
+      margin: 1px 0 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    button {
+      font-family: inherit;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    button.primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    button.accent-btn {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    button.danger {
+      color: var(--rose);
+      border-color: rgba(244, 63, 94, 0.45);
+    }
+
+    button.danger-solid {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #fff;
+    }
+
+    /* Selector de fecha en cabecera */
+    .date-nav-bar {
+      display: grid;
+      grid-template-columns: 36px 1fr auto 36px;
+      gap: 6px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .date-nav-btn {
+      padding: 7px 0;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--surface);
+    }
+
+    .date-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      text-align: center;
+      color-scheme: dark;
+    }
+
+    body.light .date-input {
+      color-scheme: light;
+    }
+
+    /* Barra de búsqueda en cabecera */
+    .search-bar-wrap {
+      position: relative;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      width: 15px;
+      height: 15px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 8px 34px 8px 33px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-input::placeholder {
+      color: var(--muted);
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 6px;
+      border: none;
+      background: var(--surface-2);
+      color: var(--text);
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      padding: 0;
+      font-size: 14px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Selector de tipo de día */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 8px;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    main {
+      padding: 12px 14px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Banner resultados de búsqueda */
+    .search-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+    }
+
+    mark.hl {
+      background: rgba(245, 158, 11, 0.35);
+      color: inherit;
+      border-radius: 4px;
+      padding: 0 2px;
+      font-weight: 700;
+    }
+
+    /* Cuadrícula de Macros */
+    .macros-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .macro-box {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 9px 6px;
+      text-align: center;
+    }
+
+    .macro-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .macro-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Registro rápido de peso y pasos del día */
+    .daily-metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .metric-input-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .metric-input-box label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-input-box input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 8px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+    }
+
+    .metric-hint {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .metric-hint.good {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Interruptores de contexto */
+    .toggles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .toggle-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .toggle-pill.on {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .toggle-pill.warn.on {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .alert {
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      margin-top: 8px;
+      border-left: 3px solid var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .alert.info {
+      border-left-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .alert.danger {
+      border-left-color: var(--rose);
+      background: var(--rose-soft);
+    }
+
+    /* Frecuencias semanales */
+    .freq-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .freq-box {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 9px 8px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .freq-box.ok {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .freq-box.warn {
+      border-color: var(--rose);
+      background: var(--rose-soft);
+    }
+
+    .freq-num {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .freq-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .freq-target {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Checklist diario */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 1px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .check-item.done .check-text {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    .check-text {
+      font-size: 13px;
+    }
+
+    .check-sub {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      white-space: nowrap;
+    }
+
+    .badge.ok {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge.warn {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .meal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .meal-body {
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .section-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 8px 0 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .option-card {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      background: var(--bg);
+    }
+
+    .option-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option-title {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .chip.selected {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      font-weight: 700;
+    }
+
+    /* Diario y gráfica SVG */
+    .chart-wrap {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      margin-top: 6px;
+    }
+
+    .diary-entry-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .diary-meals-summary {
+      font-size: 12.5px;
+      background: var(--surface-2);
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-top: 6px;
+    }
+
+    .diary-meals-summary div {
+      margin-bottom: 3px;
+    }
+
+    .diary-meals-summary div:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Navegación inferior (5 pestañas) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 25;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      gap: 4px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 2px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .nav-btn.active {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Formularios */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 8px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    /* Modales y notificaciones */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 145px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      white-space: nowrap;
+    }
+
+    .stats-mini {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      font-size: 12px;
+      background: var(--surface-2);
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast hidden"></div>
+
+  <header>
+    <div class="top-row">
+      <div>
+        <div class="eyebrow">Francisco Carrasco · Mesociclo 16</div>
+        <h1>Dieta Mesociclo 16</h1>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="themeBtn">Claro</button>
+        <button type="button" class="primary" id="dataBtn">Datos</button>
+        <button type="button" class="danger" id="resetBtn">Limpiar día</button>
+      </div>
+    </div>
+
+    <!-- Navegación por fecha para el diario -->
+    <div class="date-nav-bar">
+      <button type="button" id="prevDayBtn" class="date-nav-btn" aria-label="Día anterior">&#9664;</button>
+      <input type="date" id="currentDateInput" class="date-input" />
+      <button type="button" id="todayBtn">Hoy</button>
+      <button type="button" id="nextDayBtn" class="date-nav-btn" aria-label="Día siguiente">&#9654;</button>
+    </div>
+
+    <!-- Buscador rápido encima de Días que trabajas / NO trabajas -->
+    <div class="search-bar-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        placeholder="Buscar alimento o comida (pollo, atún, arroz, yogur...)"
+        autocomplete="off"
+        autocorrect="off"
+        spellcheck="false"
+      />
+      <button type="button" id="clearSearchBtn" class="clear-search-btn hidden" aria-label="Limpiar búsqueda">&times;</button>
+    </div>
+
+    <div class="mode-switch">
+      <button type="button" id="btnWork" class="mode-btn active">Días que trabajas</button>
+      <button type="button" id="btnOff" class="mode-btn">Días que NO trabajas</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- PESTAÑA 1: HOY -->
+    <section id="tab-hoy">
+      <div class="card">
+        <div class="card-title">
+          <span id="todayCardHeading">Contexto y Macros</span>
+          <span class="badge ok" id="progressBadge">0/0 fijos</span>
+        </div>
+        <div class="macros-grid" id="macrosGrid"></div>
+
+        <!-- Registro rápido diario de peso en ayunas y pasos -->
+        <div class="daily-metrics-grid">
+          <div class="metric-input-box">
+            <label for="dailyWeightInput">
+              <span>Peso ayunas (kg)</span>
+              <span id="weightDiffBadge"></span>
+            </label>
+            <input type="number" step="0.05" id="dailyWeightInput" placeholder="98.70" />
+            <div class="metric-hint" id="weightHint">Base inicio: 98,70 kg</div>
+          </div>
+          <div class="metric-input-box">
+            <label for="dailyStepsInput">
+              <span>Pasos del día</span>
+              <span id="stepsGoalBadge"></span>
+            </label>
+            <input type="number" step="100" id="dailyStepsInput" placeholder="10000" />
+            <div class="metric-hint" id="stepsHint">Objetivo: ≥ 10.000 pasos</div>
+          </div>
+        </div>
+
+        <div class="toggles-grid">
+          <button type="button" class="toggle-pill" id="tglTrain">
+            <span>Entreno de fuerza</span>
+            <strong id="lblTrain">SÍ</strong>
+          </button>
+          <button type="button" class="toggle-pill warn" id="tglFree">
+            <span>Comida libre hoy</span>
+            <strong id="lblFree">NO</strong>
+          </button>
+          <button type="button" class="toggle-pill warn" id="tglGazpacho">
+            <span>+250 ml Gazpacho</span>
+            <strong id="lblGazpacho">NO</strong>
+          </button>
+          <button type="button" class="toggle-pill warn" id="tglSalmorejo">
+            <span>+250 ml Salmorejo</span>
+            <strong id="lblSalmorejo">NO</strong>
+          </button>
+        </div>
+        <div id="dynamicAlerts"></div>
+      </div>
+
+      <!-- Control automático de frecuencias semanales (últimos 7 días) -->
+      <div class="card">
+        <div class="card-title">
+          <span>Frecuencias Semanales (Últimos 7 días)</span>
+          <span class="badge" id="weeklyDaysCount">0 días</span>
+        </div>
+        <div class="freq-grid" id="weeklyFreqGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Checklist Diario y Suplementación</span>
+        </div>
+        <div class="check-list" id="dailyChecklist"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>2 Porciones de Fruta (Cuando quieras)</span>
+          <span class="badge" id="fruitCountBadge">0 elegidas</span>
+        </div>
+        <div class="chip-grid" id="fruitChips"></div>
+        <div class="alert info">
+          Puedes formar 1 porción combinando mitad de una fruta y mitad de otra (ej. 1 kiwi + 75 g de arándanos). Mezcla de frutos rojos y arándanos pueden ser congelados.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Notas del Día (Hambre, digestiones, entreno)</span></div>
+        <div class="field">
+          <textarea id="dailyNoteInput" rows="2" placeholder="Anota cómo te has sentido hoy con las comidas, saciedad o entreno..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 2: COMIDAS -->
+    <section id="tab-comidas" class="hidden">
+      <div id="searchSummaryBanner"></div>
+      <div id="mealsContainer"></div>
+    </section>
+
+    <!-- PESTAÑA 3: DIARIO / HISTÓRICO -->
+    <section id="tab-diario" class="hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>Evolución de Peso en Ayunas</span>
+          <span class="badge ok" id="weightTrendBadge">Sin registros</span>
+        </div>
+        <div class="chart-wrap" id="weightChartContainer"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Histórico del Diario</span>
+          <span class="badge" id="diaryCountBadge">0 días</span>
+        </div>
+        <p style="font-size:12.5px; color:var(--muted); margin:0;">
+          Cada día que marques fijos, peso, pasos o comidas queda guardado automáticamente por fecha. Toca <strong>Abrir</strong> en cualquier día para consultarlo o editarlo.
+        </p>
+      </div>
+
+      <div id="diaryEntriesList"></div>
+    </section>
+
+    <!-- PESTAÑA 4: REGLAS -->
+    <section id="tab-reglas" class="hidden">
+      <div class="card">
+        <div class="card-title"><span>Frecuencias y Actividad Semanal</span></div>
+        <div class="check-list">
+          <div class="check-item"><div class="check-text"><strong>Pescado azul:</strong> al menos 2-3 veces por semana.</div></div>
+          <div class="check-item"><div class="check-text"><strong>Legumbres:</strong> al menos 2 veces por semana.</div></div>
+          <div class="check-item"><div class="check-text"><strong>Marisco:</strong> no más de 2-3 veces por semana.</div></div>
+          <div class="check-item"><div class="check-text"><strong>Actividad diaria:</strong> objetivo llegar al menos a los 10.000 pasos todos los días.</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Sustituciones y Equivalencias</span></div>
+        <div class="check-list">
+          <div class="check-item"><div class="check-text"><strong>10 ml aceite de oliva:</strong> puedes cambiarlo en alguna ocasión por 65 g de aguacate ó 60 g de aceitunas.</div></div>
+          <div class="check-item"><div class="check-text"><strong>Verdura:</strong> puedes cambiarla por ensalada (lechuga, canónigos, rúcula, espinacas, un poco de tomate, maíz sin azúcar, cebolla y pimiento).</div></div>
+          <div class="check-item"><div class="check-text"><strong>Fiambre permitido:</strong> de forma moderada siempre que sea alto en % de carne (mínimo 90%).</div></div>
+          <div class="check-item"><div class="check-text"><strong>Frutos secos en crema:</strong> válidos si es crema hecha 100% de frutos secos sin azúcar ni grasa añadida.</div></div>
+          <div class="check-item"><div class="check-text"><strong>Panes equivalentes (ración grande):</strong> 125 g pan Campeón del mundo (Lidl) = 125 g pan Rustik Bakery cereales y semillas (Carrefour/Alcampo) = 130 g pan integral de avena y semillas (Mercadona).</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Suplementación y Beneficios</span></div>
+        <div class="check-list">
+          <div class="check-item"><div class="check-text"><strong>Chupito antiinflamatorio diario:</strong> zumo de 1-2 limones + ¼ cucharada de café de jengibre (~1 g) + ¼ cucharada de café de cúrcuma (~1 g) + un pelín de pimienta negra (para absorber la curcumina, el compuesto bioactivo de la cúrcuma).</div></div>
+          <div class="check-item"><div class="check-text"><strong>Vinagre de sidra de manzana sin filtrar (con la madre):</strong> 15 ml en comida y 15 ml en cena como aderezo. Efecto antiinflamatorio, reduce el pico de glucosa e insulina y el ácido acético ayuda a absorber minerales.</div></div>
+          <div class="check-item"><div class="check-text"><strong>Monohidrato de creatina (0,08 g/kg aprox.):</strong> 7,8 g al día.</div></div>
+          <div class="check-item"><div class="check-text"><strong>Psyllium:</strong> 10 g al día.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 5: REVISIONES -->
+    <section id="tab-revisiones" class="hidden">
+      <div class="card">
+        <div class="card-title"><span>Datos Iniciales (Inicio: 4 Diciembre)</span></div>
+        <div class="stats-mini">
+          <div><strong>Altura:</strong> 182 cm</div>
+          <div><strong>MB aprox:</strong> 1800 kcal</div>
+          <div><strong>Peso base:</strong> 98,70 kg</div>
+          <div><strong>Cintura:</strong> 93 cm</div>
+          <div><strong>Cadera glúteo:</strong> 100 cm</div>
+          <div><strong>Cadera hueso:</strong> 95 cm</div>
+          <div><strong>Ombligo:</strong> 95 cm</div>
+          <div><strong>Bajo ombligo:</strong> 96 cm</div>
+          <div><strong>Cuádriceps medio I/D:</strong> 57 / 58</div>
+          <div><strong>Cuádriceps bajo I/D:</strong> 44 / 45</div>
+          <div><strong>Cuádriceps alto I/D:</strong> 65 / 65</div>
+          <div><strong>Bíceps I/D:</strong> 37 / 39</div>
+          <div><strong>Espalda hombros:</strong> 130 cm</div>
+          <div><strong>Espalda bajo axilas:</strong> 110 cm</div>
+          <div><strong>Gemelo I/D:</strong> 43 / 44</div>
+          <div><strong>Pecho / Cuello:</strong> 110 / 39 cm</div>
+        </div>
+        <div class="alert info" style="margin-top:0;">
+          <strong>Fechas de revisión:</strong> 14 Diciembre (Rev. 1) · 24 Diciembre (Rev. 2) · 4 Enero (Rev. 3).<br />
+          Enviar en ayunas: peso, medidas, fotos, sensaciones con la dieta/entreno y media de pasos.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Registrar Nueva Revisión</span>
+          <button type="button" id="autofillAvgBtn">Autorrellenar medias</button>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label>Fecha</label><input type="date" id="revDate" /></div>
+          <div class="field"><label>Peso en ayunas (kg)</label><input type="number" step="0.05" id="revWeight" placeholder="98.70" /></div>
+          <div class="field"><label>Media pasos/día</label><input type="number" id="revSteps" placeholder="10500" /></div>
+          <div class="field"><label>Cintura (cm)</label><input type="number" step="0.5" id="revWaist" placeholder="93" /></div>
+          <div class="field"><label>Ombligo / Bajo ombligo</label><input type="text" id="revNavel" placeholder="95 / 96" /></div>
+          <div class="field"><label>Cadera glúteo / hueso</label><input type="text" id="revHip" placeholder="100 / 95" /></div>
+          <div class="field"><label>Pecho / Espalda hombros</label><input type="text" id="revChest" placeholder="110 / 130" /></div>
+          <div class="field"><label>Bíceps / Cuádriceps medio</label><input type="text" id="revLimbs" placeholder="37-39 / 57-58" /></div>
+        </div>
+        <div class="field" style="margin-top:8px;">
+          <label>Sensaciones dieta, entreno y digestiones</label>
+          <textarea id="revNotes" rows="2" placeholder="Anota tus sensaciones..."></textarea>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
+          <button type="button" class="primary" id="saveRevBtn" style="padding:10px;">Guardar revisión</button>
+          <button type="button" class="accent-btn" id="copyRevBtn" style="padding:10px;">Copiar texto envío</button>
+        </div>
+      </div>
+
+      <div id="revisionsList"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" data-tab="hoy">Hoy</button>
+    <button type="button" class="nav-btn" data-tab="comidas">Comidas</button>
+    <button type="button" class="nav-btn" data-tab="diario">Diario</button>
+    <button type="button" class="nav-btn" data-tab="reglas">Reglas</button>
+    <button type="button" class="nav-btn" data-tab="revisiones">Revisiones</button>
+  </nav>
+
+  <!-- MODAL DATOS JSON Y CSV -->
+  <div id="dataModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="card-title">
+        <span>Exportar e Importar Datos</span>
+        <button type="button" id="closeDataBtn">Cerrar</button>
+      </div>
+      <p style="font-size:12.5px; color:var(--muted); margin-top:0;">
+        Guarda tu copia completa en <strong>.json</strong> (para restaurar en Safari o cambiar de dispositivo) o descarga tu histórico en <strong>.csv</strong> (para abrir en Excel o Numbers).
+      </p>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button type="button" class="primary" id="exportJsonBtn" style="padding:10px;">Exportar copia completa (.json)</button>
+        <button type="button" class="accent-btn" id="exportCsvBtn" style="padding:10px;">Exportar histórico diario (.csv)</button>
+        <label style="display:block; text-align:center; padding:10px; border:1px dashed var(--border); border-radius:10px; font-size:12.5px; font-weight:600; cursor:pointer;">
+          Importar copia de seguridad (.json)
+          <input type="file" id="importInput" accept=".json,application/json" style="display:none;" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIRMACIÓN LIMPIAR DÍA ACTUAL -->
+  <div id="resetModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="card-title">
+        <span>¿Limpiar registros de este día?</span>
+        <button type="button" id="cancelResetBtn">Cancelar</button>
+      </div>
+      <p style="font-size:13px; color:var(--muted); margin-top:0;">
+        Se reiniciarán el checklist, peso, pasos, frutas, comidas y notas de la fecha seleccionada (<strong id="resetDateLabel"></strong>). El resto de días del diario y las revisiones se mantienen intactos.
+      </p>
+      <button type="button" class="danger-solid" id="confirmResetBtn" style="width:100%; padding:10px;">Sí, limpiar este día</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'dieta_mesociclo_16_v2';
+      const LEGACY_KEY = 'dieta_mesociclo_16_v1';
+      const BASE_WEIGHT = 98.70;
+
+      const FRUITS = [
+        '1 plátano', '1 manzana', '2 mandarinas', '1 naranja', '2 kiwis pequeños',
+        '280g fresas', '300g sandía', '1 pera grande', '250g melón', '140g cerezas',
+        '280g frutos rojos', '150g arándanos', '200g granada', '120g mango', '120g piña'
+      ];
+
+      function buildProteinOptions(otherMealLabel) {
+        return [
+          { id: 'p1', title: 'Alt. 1 · Pechuga de pollo', text: '250g de pechuga de pollo + verdura + 10ml de aceite de oliva' },
+          { id: 'p2', title: 'Alt. 2 · Contramuslo de pollo', text: '250g de contramuslo de pollo sin piel + 5ml de aceite de oliva + verdura' },
+          { id: 'p3', title: 'Alt. 3 · Solomillo de cerdo', text: '250g de solomillo de cerdo + verdura + 3ml de aceite de oliva' },
+          { id: 'p4', title: 'Alt. 4 · Ternera extra tierna', text: '270g de filetes de ternera extra tiernos (Mercadona) + 7ml de aceite de oliva + verdura' },
+          { id: 'p5', title: 'Alt. 5 · Pescado blanco', text: '320g de gallo / merluza / bacalao / lubina + 10ml de aceite de oliva + verdura' },
+          { id: 'p6', title: 'Alt. 6 · Sepia', text: '300g de sepia + 13ml de aceite de oliva + verdura', tag: 'marisco' },
+          { id: 'p7', title: 'Alt. 7 · Gambas', text: '320g de gambas + 12ml de aceite de oliva + verdura', tag: 'marisco' },
+          { id: 'p8', title: 'Alt. 8 · Langostinos', text: '300g de langostinos + 12ml de aceite de oliva + verdura', tag: 'marisco' },
+          { id: 'p9', title: 'Alt. 9 · Atún', text: '250g de atún + 15ml de aceite de oliva + verdura', tag: 'azul' },
+          { id: 'p10', title: 'Alt. 10 · Calamar', text: '430g de calamar + 13ml de aceite de oliva + verdura', tag: 'marisco' },
+          { id: 'p11', title: 'Alt. 11 · Pulpo', text: '300g de pulpo + 13ml de aceite de oliva + verdura', tag: 'marisco' },
+          { id: 'p12', title: 'Alt. 12 · Mejillones + pollo + huevo', text: '1 lata de mejillones en escabeche + 60g de pollo + 1 huevo + 5ml de aceite de oliva + verdura', tag: 'marisco' },
+          {
+            id: 'p13',
+            title: 'Alt. 13 · Bonito del norte',
+            text: '100g de bonito del norte (pelín escurrido) + 2 huevos + verdura',
+            tag: 'azul',
+            warn: 'Grasa extra: recuerda quitar 5ml de aceite de oliva de ' + otherMealLabel + '.'
+          },
+          { id: 'p14', title: 'Alt. 14 · Salmón + pechuga pollo', text: '125g de salmón + 125g de pechuga de pollo + verdura', tag: 'azul' },
+          {
+            id: 'p15',
+            title: 'Alt. 15 · Caballa en aceite + huevo',
+            text: '2 latas de caballa en aceite de oliva (pelín escurridas) + 1 huevo + verdura',
+            tag: 'azul',
+            warn: 'Grasa extra: recuerda quitar 10ml de aceite de oliva de ' + otherMealLabel + '.'
+          },
+          {
+            id: 'p16',
+            title: 'Alt. 16 · Ternera picada',
+            text: '250g de ternera + verdura',
+            warn: 'Grasa extra: recuerda quitar 5ml de aceite de oliva de ' + otherMealLabel + ' Y los 15g de nueces del día.'
+          }
+        ];
+      }
+
+      const SHARED_BREAD_AVENA = [
+        { id: 'm1', title: 'Alt. 1 · Avena + 2 huevos', text: '80g de avena + 2 huevos (tortitas/bizcocho/gachas + tortilla; admite canela, cacao desgrasado sin azúcar, edulcorante/saborizante sin azúcar y chorrito de bebida de almendras sin azúcar)' },
+        { id: 'm2', title: 'Alt. 2 · Pan + jamón serrano + Havarti', text: '125g pan Campeón del mundo (Lidl) ó 125g Rustik Bakery cereales/semillas ó 130g pan integral avena/semillas (Mercadona) + 30g jamón serrano + 1 loncha queso Havarti light + tomate + 20g cacahuetes/almendras/pistachos' },
+        { id: 'm3', title: 'Alt. 3 · Pan + pavo/pollo/york + Havarti', text: '125g pan (ó 130g Mercadona) + 35g pechuga de pavo/pollo/jamón york bajo en grasa + 1 loncha queso Havarti light + tomate + 30g cacahuetes/almendras/pistachos' },
+        { id: 'm4', title: 'Alt. 4 · Pan + 2 huevos + pavo/pollo', text: '125g pan (ó 130g Mercadona) + 2 huevos + 25g pollo/pavo + tomate' },
+        { id: 'm5', title: 'Alt. 5 · Pan + bonito + huevo + aguacate', text: '125g pan (ó 130g Mercadona) + 50g bonito del norte en aceite (pelín escurrido) + 1 huevo + 40g aguacate', tag: 'azul' },
+        { id: 'm6', title: 'Alt. 6 · Queso batido + cereales Esgir', text: '250g queso fresco batido + 45g choco zero / muesli sin azúcar Esgir / copos maíz sin azúcar + 15g nueces + 20g cacahuetes/almendras/pistachos' },
+        { id: 'm7', title: 'Alt. 7 · Proteína + cereales / crema arroz', text: '25g proteína en polvo + 60g choco zero / muesli / copos maíz (ó 55g crema de arroz) + 300ml bebida de almendras sin azúcar + 10g nueces + 15g cacahuetes/almendras/pistachos' }
+      ];
+
+      const PLANS = {
+        work: {
+          macros: {
+            prot: '179 g',
+            protSub: '1,82 g/kg',
+            fat: '82 g',
+            fatSub: '0,84 g/kg',
+            carbsTrain: '282 g',
+            carbsTrainSub: '2,86 g/kg',
+            carbsRest: '244 g',
+            carbsRestSub: '−38 g sin fuerza'
+          },
+          checklist: [
+            { id: 'chupito', title: 'Chupito antiinflamatorio diario', sub: 'Zumo 1-2 limones + ¼ cdta jengibre (~1g) + ¼ cdta cúrcuma (~1g) + pimienta negra' },
+            { id: 'vinagre1', title: 'Vinagre de sidra de manzana sin filtrar (Comida)', sub: '15 ml con la ensalada/comida' },
+            { id: 'vinagre2', title: 'Vinagre de sidra de manzana sin filtrar (Cena)', sub: '15 ml con la ensalada/cena' },
+            { id: 'creatina', title: 'Monohidrato de creatina: 7,8 g', sub: '0,08 g/kg aprox. al día' },
+            { id: 'psyllium', title: 'Psyllium: 10 g', sub: 'Toma diaria' },
+            { id: 'pre', title: 'Pre-entreno: 60 g de crema de arroz', sub: 'Mantener días de entrenamiento de fuerza', trainOnly: true },
+            { id: 'kefir', title: '300 g kéfir desnatado + 12,5 g proteína polvo', sub: 'Al levantarte, postre cena o snack 03:00h' },
+            { id: 'nueces', title: '15 g de nueces normales o pecanas', sub: 'En el momento del día que prefieras' },
+            { id: 'fruta1', title: 'Porción de fruta 1', sub: 'Elige tu opción en el bloque de abajo' },
+            { id: 'fruta2', title: 'Porción de fruta 2', sub: 'Suprimir 1 porción si haces comida libre' },
+            { id: 'cafes', title: '4 cafés con ~150 ml bebida de almendras sin azúcar', sub: 'Contados dentro de tus macros diarios' },
+            { id: 'pasos', title: 'Objetivo ≥ 10.000 pasos diarios', sub: 'Actividad física diaria' }
+          ],
+          meals: [
+            {
+              id: 'w_comida',
+              title: 'Comida 1 / Medio Día (14:00h)',
+              carbsNote: 'Pesos en crudo salvo legumbres cocidas y patata de bote. Con caldo de huesos/verduras puedes hacer sopa.',
+              carbs: [
+                '640g patata cocida de bote', '480g patata (cocida o Air Fryer)',
+                '380g boniato (cocido o Air Fryer)', '100g arroz',
+                '100g pasta integral', '110g quinoa',
+                '200g gnocchi (normales sin relleno)', '150g hélices lenteja roja (Mercadona)',
+                '140g fideos de garbanzos', '330g legumbres + 40g arroz',
+                '200g guisantes + 70g arroz'
+              ],
+              proteins: buildProteinOptions('la cena')
+            },
+            {
+              id: 'w_merienda',
+              title: 'Merienda (18:00h)',
+              freeWarning: 'Comida libre hoy: suprime los CH de esta merienda.',
+              proteins: SHARED_BREAD_AVENA
+            },
+            {
+              id: 'w_cena',
+              title: 'Cena (21:00h)',
+              suppressCarbsOnRest: true,
+              carbsNote: 'Pesos en crudo salvo patata de bote.',
+              carbs: [
+                '320g patata cocida de bote', '240g patata (cocida o Air Fryer)',
+                '190g boniato (cocido o Air Fryer)', '50g arroz',
+                '50g pasta integral', '55g quinoa',
+                '100g gnocchi (normales sin relleno)', '75g hélices lenteja roja (Mercadona)',
+                '70g fideos de garbanzos', '200g guisantes + 20g arroz'
+              ],
+              proteins: buildProteinOptions('la comida de medio día')
+            },
+            {
+              id: 'w_snack',
+              title: 'Snack Nocturno (03:00h)',
+              proteins: [
+                { id: 's1', title: 'Alt. 1 · Proteína + cereal / tortas / crema arroz', text: '25g proteína en polvo + 200ml bebida almendras sin azúcar + 15g choco zero / muesli / copos maíz sin azúcar (ó 2 tortas arroz/maíz ó 13g crema de arroz)' },
+                { id: 's2', title: 'Alt. 2 · Pechuga pollo/pavo + tortas/pan', text: '100g pechuga de pollo/pavo + 2 tortas arroz/maíz (ó 30g pan Rustik Bakery ó 35g pan integral avena/semillas Mercadona)' },
+                { id: 's3', title: 'Alt. 3 · Jamón york + tortas/pan', text: '100g jamón york bajo en grasa + 2 tortas arroz/maíz (ó 30g pan Rustik Bakery ó 35g pan Mercadona)' },
+                { id: 's4', title: 'Alt. 4 · Lomo embuchado + tortas/pan', text: '50g lomo embuchado + 2 tortas arroz/maíz (ó 30g pan Rustik Bakery ó 35g pan Mercadona)' },
+                { id: 's5', title: 'Alt. 5 · Tortitas legumbres + pollo/pavo', text: '3 tortitas de legumbres + 70g pechuga de pollo/pavo', tag: 'legumbres' },
+                { id: 's6', title: 'Alt. 6 · Yogur proteínas natural + cereal/torta', text: '200g yogur proteínas natural Mercadona + 7,5g choco zero / muesli / copos maíz sin azúcar (ó 1 torta arroz/maíz)' },
+                { id: 's7', title: 'Alt. 7 · 1 yogur proteínas + pollo/pavo + torta', text: '1 yogur proteínas Mercadona + 50g pechuga de pollo/pavo + 1 torta arroz/maíz' },
+                { id: 's8', title: 'Alt. 8 · 2 yogures de proteínas', text: '2 yogures de proteínas Mercadona' }
+              ]
+            }
+          ]
+        },
+        off: {
+          macros: {
+            prot: '179 g',
+            protSub: '1,82 g/kg',
+            fat: '82 g',
+            fatSub: '0,84 g/kg',
+            carbsTrain: '288 g',
+            carbsTrainSub: '2,92 g/kg',
+            carbsRest: '250 g',
+            carbsRestSub: '−38 g sin fuerza'
+          },
+          checklist: [
+            { id: 'chupito', title: 'Chupito antiinflamatorio diario', sub: 'Zumo 1-2 limones + ¼ cdta jengibre (~1g) + ¼ cdta cúrcuma (~1g) + pimienta negra' },
+            { id: 'vinagre1', title: 'Vinagre de sidra de manzana sin filtrar (Comida)', sub: '15 ml con la ensalada/comida' },
+            { id: 'vinagre2', title: 'Vinagre de sidra de manzana sin filtrar (Cena)', sub: '15 ml con la ensalada/cena' },
+            { id: 'creatina', title: 'Monohidrato de creatina: 7,8 g', sub: '0,08 g/kg aprox. al día' },
+            { id: 'psyllium', title: 'Psyllium: 10 g', sub: 'Toma diaria' },
+            { id: 'pre', title: 'Pre-entreno: 60 g de crema de arroz', sub: 'Solo días de fuerza (CrossFit o gimnasio)', trainOnly: true },
+            { id: 'kefir', title: '300 g de kéfir desnatado', sub: 'En el momento del día que prefieras' },
+            { id: 'nueces', title: '15 g de nueces normales o pecanas', sub: 'En el momento del día que prefieras' },
+            { id: 'fruta1', title: 'Porción de fruta 1', sub: 'Elige tu opción en el bloque de abajo' },
+            { id: 'fruta2', title: 'Porción de fruta 2', sub: 'Suprimir 1 porción si haces comida libre' },
+            { id: 'cafes', title: '4 cafés con ~150 ml bebida de almendras sin azúcar', sub: 'Contados dentro de tus macros diarios' },
+            { id: 'pasos', title: 'Objetivo ≥ 10.000 pasos diarios', sub: 'Actividad física diaria' }
+          ],
+          meals: [
+            {
+              id: 'o_desayuno',
+              title: 'Desayuno (07:00h)',
+              proteins: SHARED_BREAD_AVENA
+            },
+            {
+              id: 'o_mediamanana',
+              title: 'Snack / Media Mañana',
+              freeWarning: 'Comida libre hoy: suprime los CH de media mañana.',
+              proteins: [
+                { id: 'mm1', title: 'Alt. 1 · Proteína + cereal / tortas', text: '12,5g proteína en polvo + 200ml bebida almendras sin azúcar + 25g choco zero / muesli / copos maíz sin azúcar (ó 3 tortas arroz/maíz)' },
+                { id: 'mm2', title: 'Alt. 2 · Pechuga pollo/pavo + tortas/pan', text: '50g pechuga de pollo/pavo + 3 tortas arroz/maíz (ó 45g pan Rustik Bakery ó 55g pan integral avena/semillas Mercadona)' },
+                { id: 'mm3', title: 'Alt. 3 · Jamón york + tortas/pan', text: '50g jamón york bajo en grasa + 3 tortas arroz/maíz (ó 45g pan Rustik Bakery ó 55g pan Mercadona)' },
+                { id: 'mm4', title: 'Alt. 4 · Lomo embuchado + tortas/pan', text: '25g lomo embuchado + 3 tortas arroz/maíz (ó 45g pan Rustik Bakery ó 55g pan Mercadona)' },
+                { id: 'mm5', title: 'Alt. 5 · 1 yogur proteínas + 2 tortas', text: '1 yogur proteínas Mercadona + 2 tortas arroz/maíz' }
+              ]
+            },
+            {
+              id: 'o_comida',
+              title: 'Comida Medio Día (14:00h)',
+              carbsNote: 'Pesos en crudo salvo legumbres cocidas y patata de bote.',
+              carbs: [
+                '320g patata cocida de bote', '240g patata (cocida o Air Fryer)',
+                '190g boniato (cocido o Air Fryer)', '50g arroz',
+                '50g pasta integral', '55g quinoa ó 55g cous-cous',
+                '100g gnocchi (normales sin relleno)', '75g hélices lenteja roja (Mercadona)',
+                '70g fideos de garbanzos', '280g legumbres',
+                '200g guisantes + 20g arroz'
+              ],
+              proteins: buildProteinOptions('la cena')
+            },
+            {
+              id: 'o_merienda',
+              title: 'Snack / Merienda (18:00h)',
+              infoNote: 'Proteínas ajustadas en esta toma para añadir 1 yogur de proteínas como postre de la cena.',
+              freeWarning: 'Comida libre hoy: suprime los CH de la merienda.',
+              proteins: [
+                { id: 'om1', title: 'Alt. 1 · Proteína + cereal / tortas / crema arroz', text: '12,5g proteína en polvo + 200ml bebida almendras sin azúcar + 40g choco zero / muesli / copos maíz sin azúcar (ó 5 tortas arroz/maíz ó 35g crema de arroz)' },
+                { id: 'om2', title: 'Alt. 2 · Pechuga pollo/pavo + tortas/pan', text: '50g pechuga de pollo/pavo + 5 tortas arroz/maíz (ó 80g pan Rustik Bakery ó 95g pan integral avena/semillas Mercadona)' },
+                { id: 'om3', title: 'Alt. 3 · Jamón york + tortas/pan', text: '50g jamón york bajo en grasa + 5 tortas arroz/maíz (ó 80g pan Rustik Bakery ó 95g pan Mercadona)' },
+                { id: 'om4', title: 'Alt. 4 · Lomo embuchado + tortas/pan', text: '25g lomo embuchado + 5 tortas arroz/maíz (ó 80g pan Rustik Bakery ó 95g pan Mercadona)' },
+                { id: 'om5', title: 'Alt. 5 · Tortitas legumbres + pavo + tortas', text: '3 tortitas de legumbres + 20g pechuga de pollo/pavo + 3 tortas arroz/maíz', tag: 'legumbres' },
+                { id: 'om6', title: 'Alt. 6 · 100g yogur proteínas + cereal/tortas', text: '100g yogur proteínas natural Mercadona + 32,5g choco zero / muesli / copos maíz (ó 4 tortas arroz/maíz ó 28g crema de arroz)' },
+                { id: 'om7', title: 'Alt. 7 · 1 yogur proteínas + 4 tortas', text: '1 yogur proteínas Mercadona + 4 tortas arroz/maíz' }
+              ]
+            },
+            {
+              id: 'o_cena',
+              title: 'Cena (21:00h) + Postre (1 yogur proteínas)',
+              suppressCarbsOnRest: true,
+              carbsNote: 'Pesos en crudo salvo patata de bote.',
+              carbs: [
+                '320g patata cocida de bote', '240g patata (cocida o Air Fryer)',
+                '190g boniato (cocido o Air Fryer)', '50g arroz',
+                '50g pasta integral', '55g quinoa ó 55g cous-cous',
+                '100g gnocchi (normales sin relleno)', '75g hélices lenteja roja (Mercadona)',
+                '70g fideos de garbanzos', '200g guisantes + 20g arroz'
+              ],
+              proteins: buildProteinOptions('la comida de medio día'),
+              footerNote: 'Postre incluido: 1 yogur de proteínas Mercadona.'
+            }
+          ]
+        }
+      };
+
+      function getTodayStr() {
+        const d = new Date();
+        const year = d.getFullYear();
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return year + '-' + month + '-' + day;
+      }
+
+      function shiftDateStr(dateStr, deltaDays) {
+        const parts = dateStr.split('-').map(Number);
+        const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+        dt.setDate(dt.getDate() + deltaDays);
+        const y = dt.getFullYear();
+        const m = String(dt.getMonth() + 1).padStart(2, '0');
+        const d = String(dt.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
+      }
+
+      function formatHumanDate(dateStr) {
+        const parts = dateStr.split('-');
+        if (parts.length !== 3) return dateStr;
+        return parts[2] + '/' + parts[1] + '/' + parts[0];
+      }
+
+      function defaultDayEntry() {
+        return {
+          mode: 'work',
+          flags: { train: true, free: false, gazpacho: false, salmorejo: false },
+          weight: '',
+          steps: '',
+          checks: {},
+          selectedFruits: [],
+          selectedMeals: {},
+          note: ''
+        };
+      }
+
+      function defaultState() {
+        return {
+          theme: 'dark',
+          selectedDate: getTodayStr(),
+          days: {},
+          revisions: []
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            const st = Object.assign(defaultState(), parsed);
+            if (!st.days || typeof st.days !== 'object') st.days = {};
+            if (!Array.isArray(st.revisions)) st.revisions = [];
+            st.selectedDate = getTodayStr();
+            return st;
+          }
+          // Migración si existían datos de la versión v1
+          const legacyRaw = localStorage.getItem(LEGACY_KEY);
+          if (legacyRaw) {
+            const leg = JSON.parse(legacyRaw);
+            const st = defaultState();
+            st.theme = leg.theme || 'dark';
+            st.revisions = Array.isArray(leg.revisions) ? leg.revisions : [];
+            const today = getTodayStr();
+            st.days[today] = Object.assign(defaultDayEntry(), {
+              mode: leg.mode || 'work',
+              flags: Object.assign({ train: true, free: false, gazpacho: false, salmorejo: false }, leg.flags || {}),
+              checks: leg.checks || {},
+              selectedFruits: Array.isArray(leg.selectedFruits) ? leg.selectedFruits : [],
+              selectedMeals: leg.selectedMeals || {}
+            });
+            return st;
+          }
+          return defaultState();
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+      let searchQuery = '';
+      let activeTab = 'hoy';
+      let toastTimer = null;
+
+      function getDay(dateStr) {
+        if (!state.days[dateStr]) {
+          state.days[dateStr] = defaultDayEntry();
+        }
+        const d = state.days[dateStr];
+        if (!d.flags) d.flags = { train: true, free: false, gazpacho: false, salmorejo: false };
+        if (!d.checks) d.checks = {};
+        if (!Array.isArray(d.selectedFruits)) d.selectedFruits = [];
+        if (!d.selectedMeals) d.selectedMeals = {};
+        return d;
+      }
+
+      function isDayMeaningful(d) {
+        if (!d) return false;
+        const hasChecks = Object.values(d.checks || {}).some(Boolean);
+        const hasMeals = Object.values(d.selectedMeals || {}).some(function (m) {
+          return m && (m.carb || m.prot);
+        });
+        const hasFruits = (d.selectedFruits || []).length > 0;
+        const hasWeight = String(d.weight || '').trim() !== '';
+        const hasSteps = String(d.steps || '').trim() !== '';
+        const hasNote = String(d.note || '').trim() !== '';
+        const hasSpecialFlags = !!(d.flags && (d.flags.free || d.flags.gazpacho || d.flags.salmorejo || d.flags.train === false));
+        return hasChecks || hasMeals || hasFruits || hasWeight || hasSteps || hasNote || hasSpecialFlags;
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          showToast('No se pudo guardar en almacenamiento local.');
+        }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.add('hidden');
+        }, 2500);
+      }
+
+      function normalizeText(str) {
+        return String(str || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function matchesSearch(text, normQuery) {
+        if (!normQuery) return true;
+        return normalizeText(text).indexOf(normQuery) !== -1;
+      }
+
+      function highlightText(originalText, rawQuery) {
+        const q = rawQuery.trim();
+        if (!q) return escapeHtml(originalText);
+        const normOrig = normalizeText(originalText);
+        const normQ = normalizeText(q);
+        if (!normQ) return escapeHtml(originalText);
+
+        let result = '';
+        let pos = 0;
+        let idx = normOrig.indexOf(normQ, pos);
+        while (idx !== -1) {
+          result += escapeHtml(originalText.slice(pos, idx));
+          result += '<mark class="hl">' + escapeHtml(originalText.slice(idx, idx + normQ.length)) + '</mark>';
+          pos = idx + normQ.length;
+          idx = normOrig.indexOf(normQ, pos);
+        }
+        result += escapeHtml(originalText.slice(pos));
+        return result;
+      }
+
+      function setActiveTab(tab) {
+        activeTab = tab;
+        ['hoy', 'comidas', 'diario', 'reglas', 'revisiones'].forEach(function (t) {
+          document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+        });
+        document.querySelectorAll('.nav-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-tab') === tab);
+        });
+        if (tab === 'diario') renderDiary();
+      }
+
+      function applyTheme() {
+        document.body.classList.toggle('light', state.theme === 'light');
+        document.getElementById('themeBtn').textContent = state.theme === 'dark' ? 'Claro' : 'Oscuro';
+      }
+
+      function render() {
+        applyTheme();
+        const dateStr = state.selectedDate;
+        const day = getDay(dateStr);
+        const todayStr = getTodayStr();
+
+        document.getElementById('currentDateInput').value = dateStr;
+        document.getElementById('todayCardHeading').textContent =
+          dateStr === todayStr ? 'Contexto y Macros (Hoy)' : 'Registro · ' + formatHumanDate(dateStr);
+
+        document.getElementById('btnWork').classList.toggle('active', day.mode === 'work');
+        document.getElementById('btnOff').classList.toggle('active', day.mode === 'off');
+
+        const plan = PLANS[day.mode];
+        const chVal = day.flags.train ? plan.macros.carbsTrain : plan.macros.carbsRest;
+        const chSub = day.flags.train ? plan.macros.carbsTrainSub : plan.macros.carbsRestSub;
+
+        document.getElementById('macrosGrid').innerHTML =
+          '<div class="macro-box"><div class="macro-val">' + plan.macros.prot + '</div><div class="macro-lbl">Proteínas (' + plan.macros.protSub + ')</div></div>' +
+          '<div class="macro-box"><div class="macro-val">' + plan.macros.fat + '</div><div class="macro-lbl">Grasas (' + plan.macros.fatSub + ')</div></div>' +
+          '<div class="macro-box"><div class="macro-val">' + chVal + '</div><div class="macro-lbl">Hidratos (' + chSub + ')</div></div>';
+
+        renderDailyMetrics(day);
+
+        const flagMap = [
+          ['train', 'tglTrain', 'lblTrain'],
+          ['free', 'tglFree', 'lblFree'],
+          ['gazpacho', 'tglGazpacho', 'lblGazpacho'],
+          ['salmorejo', 'tglSalmorejo', 'lblSalmorejo']
+        ];
+        flagMap.forEach(function (pair) {
+          const active = !!day.flags[pair[0]];
+          document.getElementById(pair[1]).classList.toggle('on', active);
+          document.getElementById(pair[2]).textContent = active ? 'SÍ' : 'NO';
+        });
+
+        document.getElementById('dailyNoteInput').value = day.note || '';
+
+        renderAlerts(day);
+        renderWeeklyFrequencies();
+        renderChecklist(day);
+        renderFruits(day);
+        renderMeals(day);
+        renderDiary();
+        renderRevisions();
+      }
+
+      function renderDailyMetrics(day) {
+        const wInput = document.getElementById('dailyWeightInput');
+        const sInput = document.getElementById('dailyStepsInput');
+        if (document.activeElement !== wInput) wInput.value = day.weight || '';
+        if (document.activeElement !== sInput) sInput.value = day.steps || '';
+
+        const wNum = parseFloat(String(day.weight || '').replace(',', '.'));
+        const wBadge = document.getElementById('weightDiffBadge');
+        const wHint = document.getElementById('weightHint');
+        if (!isNaN(wNum) && wNum > 0) {
+          const diff = (wNum - BASE_WEIGHT).toFixed(2);
+          const sign = Number(diff) > 0 ? '+' : '';
+          wBadge.textContent = sign + diff + ' kg';
+          wBadge.style.color = Number(diff) <= 0 ? 'var(--accent)' : 'var(--amber)';
+          wHint.textContent = 'Respecto a base (98,70 kg)';
+        } else {
+          wBadge.textContent = '';
+          wHint.textContent = 'Base inicio: 98,70 kg';
+        }
+
+        const sNum = parseInt(day.steps, 10);
+        const sBadge = document.getElementById('stepsGoalBadge');
+        const sHint = document.getElementById('stepsHint');
+        if (!isNaN(sNum) && sNum > 0) {
+          if (sNum >= 10000) {
+            sBadge.textContent = 'OK';
+            sBadge.style.color = 'var(--accent)';
+            sHint.textContent = 'Objetivo cumplido (≥ 10.000)';
+            sHint.classList.add('good');
+          } else {
+            const left = 10000 - sNum;
+            sBadge.textContent = Math.round((sNum / 10000) * 100) + '%';
+            sBadge.style.color = 'var(--amber)';
+            sHint.textContent = 'Faltan ' + left.toLocaleString('es-ES') + ' pasos';
+            sHint.classList.remove('good');
+          }
+        } else {
+          sBadge.textContent = '';
+          sHint.textContent = 'Objetivo: ≥ 10.000 pasos';
+          sHint.classList.remove('good');
+        }
+      }
+
+      /* Cálculo automático de pescado azul, legumbres y marisco en los últimos 7 días */
+      function renderWeeklyFrequencies() {
+        const dates = Object.keys(state.days)
+          .filter(function (dt) { return isDayMeaningful(state.days[dt]); })
+          .sort()
+          .slice(-7);
+
+        let blueFishCount = 0;
+        let legumesCount = 0;
+        let seafoodCount = 0;
+
+        dates.forEach(function (dt) {
+          const d = state.days[dt];
+          const plan = PLANS[d.mode || 'work'];
+          plan.meals.forEach(function (meal) {
+            const sel = d.selectedMeals && d.selectedMeals[meal.id];
+            if (!sel) return;
+            if (sel.carb) {
+              const normCarb = normalizeText(sel.carb);
+              if (normCarb.indexOf('legumbre') !== -1 || normCarb.indexOf('lenteja') !== -1 || normCarb.indexOf('garbanzo') !== -1) {
+                legumesCount++;
+              }
+            }
+            if (sel.prot) {
+              const pObj = meal.proteins.find(function (p) { return p.id === sel.prot; });
+              if (pObj) {
+                if (pObj.tag === 'azul') blueFishCount++;
+                if (pObj.tag === 'legumbres') legumesCount++;
+                if (pObj.tag === 'marisco') seafoodCount++;
+              }
+            }
+          });
+        });
+
+        document.getElementById('weeklyDaysCount').textContent = dates.length + (dates.length === 1 ? ' día' : ' días');
+
+        const blueClass = blueFishCount >= 2 ? 'ok' : '';
+        const legClass = legumesCount >= 2 ? 'ok' : '';
+        const seaClass = seafoodCount > 3 ? 'warn' : (seafoodCount > 0 ? 'ok' : '');
+
+        document.getElementById('weeklyFreqGrid').innerHTML =
+          '<div class="freq-box ' + blueClass + '">' +
+            '<div class="freq-num">' + blueFishCount + '</div>' +
+            '<div class="freq-name">Pescado azul</div>' +
+            '<div class="freq-target">Mín. 2-3 / sem</div>' +
+          '</div>' +
+          '<div class="freq-box ' + legClass + '">' +
+            '<div class="freq-num">' + legumesCount + '</div>' +
+            '<div class="freq-name">Legumbres</div>' +
+            '<div class="freq-target">Mín. 2 / sem</div>' +
+          '</div>' +
+          '<div class="freq-box ' + seaClass + '">' +
+            '<div class="freq-num">' + seafoodCount + '</div>' +
+            '<div class="freq-name">Marisco</div>' +
+            '<div class="freq-target">Máx. 2-3 / sem</div>' +
+          '</div>';
+      }
+
+      function renderAlerts(day) {
+        const alerts = [];
+        if (!day.flags.train) {
+          alerts.push('<div class="alert"><strong>Día SIN entreno de fuerza:</strong> suprime los CH de la cena (−38g CH) y no tomes los 60g de crema de arroz pre-entreno.</div>');
+        } else {
+          alerts.push('<div class="alert info"><strong>Día CON entreno de fuerza:</strong> mantén los 60 g de crema de arroz pre-entreno y los CH pautados en la cena.</div>');
+        }
+
+        if (day.flags.free) {
+          const extra = day.mode === 'off' ? 'del snack de media mañana y de la merienda' : 'de la merienda';
+          alerts.push('<div class="alert danger"><strong>Ajustes Comida Libre hoy:</strong> (1) Suprimes las nueces · (2) Quitas 10 ml de aceite de la otra comida principal (si comida libre es cena, quitas en mediodía y viceversa) · (3) Quitas 1 porción de fruta · (4) Suprimes los CH ' + extra + '.</div>');
+        }
+
+        if (day.flags.gazpacho) {
+          alerts.push('<div class="alert"><strong>+250 ml Gazpacho tradicional Mercadona:</strong> quita <strong>6 ml de aceite</strong> y <strong>10 g de arroz/pasta (ó 50 g de patata)</strong> de una comida principal.</div>');
+        }
+
+        if (day.flags.salmorejo) {
+          alerts.push('<div class="alert"><strong>+250 ml Salmorejo Mercadona:</strong> quita <strong>15 ml de aceite</strong> y <strong>15 g de arroz/pasta (ó 75 g de patata)</strong> de una comida principal.</div>');
+        }
+
+        const activePlanMeals = PLANS[day.mode].meals;
+        activePlanMeals.forEach(function (meal) {
+          const sel = day.selectedMeals[meal.id];
+          if (!sel || !sel.prot) return;
+          const found = meal.proteins.find(function (p) { return p.id === sel.prot; });
+          if (found && found.warn) {
+            alerts.push('<div class="alert danger"><strong>' + meal.title + ' (' + found.title + '):</strong> ' + found.warn + '</div>');
+          }
+        });
+
+        document.getElementById('dynamicAlerts').innerHTML = alerts.join('');
+      }
+
+      function renderChecklist(day) {
+        const plan = PLANS[day.mode];
+        const items = plan.checklist.filter(function (item) {
+          return !item.trainOnly || day.flags.train;
+        });
+        let doneCount = 0;
+
+        document.getElementById('dailyChecklist').innerHTML = items.map(function (item) {
+          const key = day.mode + '_' + item.id;
+          const checked = !!day.checks[key];
+          if (checked) doneCount++;
+          return (
+            '<label class="check-item ' + (checked ? 'done' : '') + '">' +
+              '<input type="checkbox" data-check="' + key + '" ' + (checked ? 'checked' : '') + ' />' +
+              '<span class="check-text">' +
+                '<strong>' + item.title + '</strong>' +
+                '<span class="check-sub">' + item.sub + '</span>' +
+              '</span>' +
+            '</label>'
+          );
+        }).join('');
+
+        document.getElementById('progressBadge').textContent = doneCount + '/' + items.length + ' fijos';
+      }
+
+      function renderFruits(day) {
+        const normQ = normalizeText(searchQuery.trim());
+        const filteredFruits = FRUITS.filter(function (fruit) {
+          return matchesSearch(fruit, normQ);
+        });
+
+        document.getElementById('fruitCountBadge').textContent = day.selectedFruits.length + ' elegidas';
+        if (!filteredFruits.length) {
+          document.getElementById('fruitChips').innerHTML = '<div style="font-size:12.5px; color:var(--muted);">Ninguna fruta coincide con "' + escapeHtml(searchQuery.trim()) + '".</div>';
+          return;
+        }
+        document.getElementById('fruitChips').innerHTML = filteredFruits.map(function (fruit) {
+          const sel = day.selectedFruits.indexOf(fruit) >= 0;
+          return '<button type="button" class="chip ' + (sel ? 'selected' : '') + '" data-fruit="' + escapeHtml(fruit) + '">' + highlightText(fruit, searchQuery) + '</button>';
+        }).join('');
+      }
+
+      function renderMeals(day) {
+        const plan = PLANS[day.mode];
+        const rawQ = searchQuery.trim();
+        const normQ = normalizeText(rawQ);
+        let totalMatches = 0;
+        let mealsWithMatches = 0;
+
+        const cardsHtml = plan.meals.map(function (meal) {
+          const sel = day.selectedMeals[meal.id] || {};
+          const noDinnerCarbs = meal.suppressCarbsOnRest && !day.flags.train;
+
+          const matchedCarbs = (meal.carbs && !noDinnerCarbs)
+            ? meal.carbs.filter(function (c) { return matchesSearch(c, normQ); })
+            : [];
+
+          const matchedProteins = meal.proteins.filter(function (p) {
+            return matchesSearch(p.title + ' ' + p.text + ' ' + (p.warn || ''), normQ);
+          });
+
+          const mealMatchCount = matchedCarbs.length + matchedProteins.length;
+          if (normQ) {
+            totalMatches += mealMatchCount;
+            if (mealMatchCount === 0) return '';
+            mealsWithMatches++;
+          }
+
+          let carbsHtml = '';
+          if (meal.carbs) {
+            if (noDinnerCarbs) {
+              carbsHtml = '<div class="alert"><strong>Sin CH en la cena:</strong> hoy está marcado como día sin entrenamiento de fuerza.</div>';
+            } else if (matchedCarbs.length > 0) {
+              carbsHtml =
+                '<div class="section-lbl">1. Elige 1 opción de Hidratos' + (normQ ? ' (' + matchedCarbs.length + ')' : '') + '</div>' +
+                (meal.carbsNote && !normQ ? '<div style="font-size:11.5px; color:var(--muted); margin-bottom:6px;">' + meal.carbsNote + '</div>' : '') +
+                '<div class="chip-grid">' +
+                matchedCarbs.map(function (c) {
+                  const active = sel.carb === c;
+                  return '<button type="button" class="chip ' + (active ? 'selected' : '') + '" data-meal="' + meal.id + '" data-type="carb" data-val="' + escapeHtml(c) + '">' + highlightText(c, rawQ) + '</button>';
+                }).join('') +
+                '</div>';
+            }
+          }
+
+          const infoHtml = (meal.infoNote && !normQ) ? '<div class="alert info" style="margin-top:0;">' + meal.infoNote + '</div>' : '';
+          const freeWarnHtml = (day.flags.free && meal.freeWarning) ? '<div class="alert danger" style="margin-top:0;">' + meal.freeWarning + '</div>' : '';
+
+          let protsHtml = '';
+          if (matchedProteins.length > 0) {
+            protsHtml =
+              '<div class="section-lbl">' + (meal.carbs ? '2. Elige 1 alternativa principal' : 'Elige 1 alternativa') + (normQ ? ' (' + matchedProteins.length + ')' : '') + '</div>' +
+              matchedProteins.map(function (p) {
+                const active = sel.prot === p.id;
+                return (
+                  '<div class="option-card ' + (active ? 'selected' : '') + '" data-meal="' + meal.id + '" data-type="prot" data-val="' + p.id + '">' +
+                    '<div class="option-title">' + highlightText(p.title, rawQ) + '</div>' +
+                    '<div>' + highlightText(p.text, rawQ) + '</div>' +
+                    (p.warn ? '<div style="color:var(--amber); font-size:11.5px; margin-top:4px; font-weight:600;">⚠ ' + highlightText(p.warn, rawQ) + '</div>' : '') +
+                  '</div>'
+                );
+              }).join('');
+          }
+
+          const badge = normQ
+            ? '<span class="badge ok">' + mealMatchCount + (mealMatchCount === 1 ? ' opción' : ' opciones') + '</span>'
+            : ((sel.carb || sel.prot) ? '<span class="badge ok">Elegido</span>' : '<span class="badge">Pendiente</span>');
+
+          return (
+            '<div class="card">' +
+              '<div class="meal-header">' +
+                '<strong style="font-size:15px;">' + meal.title + '</strong>' +
+                badge +
+              '</div>' +
+              '<div class="meal-body">' +
+                infoHtml +
+                freeWarnHtml +
+                carbsHtml +
+                protsHtml +
+                (meal.footerNote ? '<div class="alert info">' + meal.footerNote + '</div>' : '') +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        const bannerEl = document.getElementById('searchSummaryBanner');
+        if (normQ) {
+          const modeLabel = day.mode === 'work' ? 'Días que trabajas' : 'Días que NO trabajas';
+          bannerEl.innerHTML =
+            '<div class="search-banner">' +
+              '<span><strong>' + totalMatches + '</strong> coincidencias en <strong>' + mealsWithMatches + '</strong> comidas (' + modeLabel + ')</span>' +
+              '<button type="button" id="bannerClearBtn">Limpiar</button>' +
+            '</div>';
+          document.getElementById('bannerClearBtn').addEventListener('click', clearSearch);
+        } else {
+          bannerEl.innerHTML = '';
+        }
+
+        if (normQ && !cardsHtml) {
+          document.getElementById('mealsContainer').innerHTML =
+            '<div class="card" style="text-align:center; padding:22px 14px;">' +
+              '<div style="font-weight:700; margin-bottom:4px;">Sin coincidencias para "' + escapeHtml(rawQ) + '"</div>' +
+              '<div style="font-size:12.5px; color:var(--muted);">Prueba con otro alimento o cambia entre Días que trabajas y Días que NO trabajas.</div>' +
+            '</div>';
+        } else {
+          document.getElementById('mealsContainer').innerHTML = cardsHtml;
+        }
+      }
+
+      /* Renderizado del Diario Histórico y Gráfica SVG de Peso */
+      function renderDiary() {
+        const sortedDates = Object.keys(state.days)
+          .filter(function (dt) { return isDayMeaningful(state.days[dt]); })
+          .sort()
+          .reverse();
+
+        document.getElementById('diaryCountBadge').textContent = sortedDates.length + (sortedDates.length === 1 ? ' día' : ' días');
+
+        // Gráfica SVG de peso (orden cronológico ascendente)
+        const weightPoints = sortedDates
+          .slice()
+          .reverse()
+          .map(function (dt) {
+            const val = parseFloat(String(state.days[dt].weight || '').replace(',', '.'));
+            return (!isNaN(val) && val > 0) ? { date: dt, weight: val } : null;
+          })
+          .filter(Boolean);
+
+        const chartContainer = document.getElementById('weightChartContainer');
+        const trendBadge = document.getElementById('weightTrendBadge');
+
+        if (weightPoints.length === 0) {
+          trendBadge.textContent = 'Sin pesos anotados';
+          chartContainer.innerHTML = '<div style="font-size:12.5px; color:var(--muted); text-align:center; padding:14px 6px;">Introduce tu peso en ayunas en la pestaña <strong>Hoy</strong> para ver la gráfica de evolución.</div>';
+        } else {
+          const firstW = weightPoints[0].weight;
+          const lastW = weightPoints[weightPoints.length - 1].weight;
+          const delta = (lastW - BASE_WEIGHT).toFixed(2);
+          const sign = Number(delta) > 0 ? '+' : '';
+          trendBadge.textContent = lastW.toFixed(2) + ' kg (' + sign + delta + ' kg)';
+
+          if (weightPoints.length === 1) {
+            chartContainer.innerHTML = '<div style="font-size:12.5px; color:var(--muted); text-align:center; padding:12px 6px;">Primer registro: <strong>' + firstW.toFixed(2) + ' kg</strong> (' + formatHumanDate(weightPoints[0].date) + '). Añade un segundo día para trazar la línea.</div>';
+          } else {
+            const w = 320;
+            const h = 110;
+            const padX = 24;
+            const padY = 18;
+            const weights = weightPoints.map(function (p) { return p.weight; });
+            const minW = Math.min.apply(null, weights) - 0.3;
+            const maxW = Math.max.apply(null, weights) + 0.3;
+            const range = (maxW - minW) || 1;
+
+            const coords = weightPoints.map(function (pt, idx) {
+              const x = padX + (idx / (weightPoints.length - 1)) * (w - padX * 2);
+              const y = h - padY - ((pt.weight - minW) / range) * (h - padY * 2);
+              return { x: x.toFixed(1), y: y.toFixed(1), label: pt.weight.toFixed(1), date: formatHumanDate(pt.date) };
+            });
+
+            const polyPoints = coords.map(function (c) { return c.x + ',' + c.y; }).join(' ');
+            const dotsSvg = coords.map(function (c, idx) {
+              const showText = idx === 0 || idx === coords.length - 1 || coords.length <= 6;
+              return (
+                '<circle cx="' + c.x + '" cy="' + c.y + '" r="3.5" fill="#10b981" />' +
+                (showText ? '<text x="' + c.x + '" y="' + (Number(c.y) - 6) + '" font-size="9" font-weight="700" fill="#94a3b8" text-anchor="middle">' + c.label + '</text>' : '')
+              );
+            }).join('');
+
+            chartContainer.innerHTML =
+              '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%; height:auto; display:block;">' +
+                '<polyline fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="' + polyPoints + '" />' +
+                dotsSvg +
+              '</svg>';
+          }
+        }
+
+        const listEl = document.getElementById('diaryEntriesList');
+        if (!sortedDates.length) {
+          listEl.innerHTML = '';
+          return;
+        }
+
+        listEl.innerHTML = sortedDates.map(function (dt) {
+          const d = state.days[dt];
+          const plan = PLANS[d.mode || 'work'];
+          const items = plan.checklist.filter(function (it) { return !it.trainOnly || d.flags.train; });
+          const doneCount = items.filter(function (it) { return !!d.checks[(d.mode || 'work') + '_' + it.id]; }).length;
+          const pct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
+
+          const mealLines = [];
+          plan.meals.forEach(function (meal) {
+            const sel = d.selectedMeals && d.selectedMeals[meal.id];
+            if (!sel || (!sel.carb && !sel.prot)) return;
+            const pObj = sel.prot ? meal.proteins.find(function (p) { return p.id === sel.prot; }) : null;
+            const parts = [];
+            if (sel.carb) parts.push(sel.carb);
+            if (pObj) parts.push(pObj.title.replace(/^Alt\.\s*\d+\s*·\s*/, ''));
+            mealLines.push('<div><strong>' + escapeHtml(meal.title.split('(')[0].trim()) + ':</strong> ' + escapeHtml(parts.join(' + ')) + '</div>');
+          });
+
+          const modeTag = d.mode === 'off' ? 'No trabajo' : 'Trabajo';
+          const trainTag = d.flags.train ? 'Fuerza SÍ' : 'Sin fuerza';
+
+          return (
+            '<div class="card">' +
+              '<div class="card-title">' +
+                '<span>' + formatHumanDate(dt) + (dt === getTodayStr() ? ' (Hoy)' : '') + '</span>' +
+                '<div style="display:flex; gap:6px;">' +
+                  '<button type="button" class="primary" data-open-day="' + dt + '">Abrir</button>' +
+                  '<button type="button" class="danger" data-del-day="' + dt + '">Borrar</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="diary-entry-meta">' +
+                '<span class="badge">' + modeTag + ' · ' + trainTag + '</span>' +
+                '<span class="badge ok">' + doneCount + '/' + items.length + ' fijos (' + pct + '%)</span>' +
+                (d.weight ? '<span class="badge">Peso: ' + escapeHtml(d.weight) + ' kg</span>' : '') +
+                (d.steps ? '<span class="badge">Pasos: ' + Number(d.steps).toLocaleString('es-ES') + '</span>' : '') +
+                (d.flags.free ? '<span class="badge warn">Comida libre</span>' : '') +
+                (d.flags.gazpacho ? '<span class="badge warn">Gazpacho</span>' : '') +
+                (d.flags.salmorejo ? '<span class="badge warn">Salmorejo</span>' : '') +
+              '</div>' +
+              (d.selectedFruits.length ? '<div style="font-size:12px; color:var(--muted);"><strong>Fruta:</strong> ' + escapeHtml(d.selectedFruits.join(', ')) + '</div>' : '') +
+              (mealLines.length ? '<div class="diary-meals-summary">' + mealLines.join('') + '</div>' : '') +
+              (d.note ? '<div style="font-size:12px; color:var(--muted); margin-top:6px;"><em>"' + escapeHtml(d.note) + '"</em></div>' : '') +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderRevisions() {
+        const el = document.getElementById('revisionsList');
+        if (!state.revisions.length) {
+          el.innerHTML = '<div class="card" style="color:var(--muted); font-size:13px;">Aún no hay revisiones registradas. Aquí aparecerán tus controles del 14 Dic, 24 Dic y 4 Ene.</div>';
+          return;
+        }
+        el.innerHTML = state.revisions.map(function (r) {
+          return (
+            '<div class="card">' +
+              '<div class="card-title">' +
+                '<span>Revisión · ' + escapeHtml(r.date) + '</span>' +
+                '<button type="button" class="danger" data-del-rev="' + r.id + '">Borrar</button>' +
+              '</div>' +
+              '<div style="font-size:13px;">' +
+                '<strong>Peso:</strong> ' + escapeHtml(r.weight || '-') + ' kg · <strong>Pasos:</strong> ' + escapeHtml(r.steps || '-') + ' · <strong>Cintura:</strong> ' + escapeHtml(r.waist || '-') + ' cm<br/>' +
+                '<strong>Ombligo/Bajo:</strong> ' + escapeHtml(r.navel || '-') + ' · <strong>Cadera:</strong> ' + escapeHtml(r.hip || '-') + '<br/>' +
+                '<strong>Pecho/Espalda:</strong> ' + escapeHtml(r.chest || '-') + ' · <strong>Bíceps/Cuád:</strong> ' + escapeHtml(r.limbs || '-') +
+                (r.notes ? '<div style="color:var(--muted); margin-top:5px;">' + escapeHtml(r.notes) + '</div>' : '') +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function clearSearch() {
+        searchQuery = '';
+        const input = document.getElementById('searchInput');
+        input.value = '';
+        document.getElementById('clearSearchBtn').classList.add('hidden');
+        const day = getDay(state.selectedDate);
+        renderFruits(day);
+        renderMeals(day);
+      }
+
+      /* Navegación por fecha */
+      document.getElementById('prevDayBtn').addEventListener('click', function () {
+        state.selectedDate = shiftDateStr(state.selectedDate, -1);
+        render();
+      });
+
+      document.getElementById('nextDayBtn').addEventListener('click', function () {
+        state.selectedDate = shiftDateStr(state.selectedDate, 1);
+        render();
+      });
+
+      document.getElementById('todayBtn').addEventListener('click', function () {
+        state.selectedDate = getTodayStr();
+        render();
+        showToast('Mostrando hoy');
+      });
+
+      document.getElementById('currentDateInput').addEventListener('change', function (e) {
+        if (!e.target.value) return;
+        state.selectedDate = e.target.value;
+        render();
+      });
+
+      /* Buscador */
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+      searchInput.addEventListener('input', function () {
+        searchQuery = searchInput.value;
+        clearSearchBtn.classList.toggle('hidden', searchQuery.trim().length === 0);
+        if (searchQuery.trim().length > 0 && activeTab !== 'comidas') {
+          setActiveTab('comidas');
+        }
+        const day = getDay(state.selectedDate);
+        renderFruits(day);
+        renderMeals(day);
+      });
+
+      clearSearchBtn.addEventListener('click', function () {
+        clearSearch();
+        searchInput.focus();
+      });
+
+      /* Tema y modo del día */
+      document.getElementById('themeBtn').addEventListener('click', function () {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyTheme();
+      });
+
+      document.getElementById('btnWork').addEventListener('click', function () {
+        const day = getDay(state.selectedDate);
+        day.mode = 'work';
+        saveState();
+        render();
+      });
+
+      document.getElementById('btnOff').addEventListener('click', function () {
+        const day = getDay(state.selectedDate);
+        day.mode = 'off';
+        saveState();
+        render();
+      });
+
+      /* Peso diario, pasos y notas */
+      document.getElementById('dailyWeightInput').addEventListener('input', function (e) {
+        const day = getDay(state.selectedDate);
+        day.weight = e.target.value.trim();
+        saveState();
+        renderDailyMetrics(day);
+      });
+
+      document.getElementById('dailyStepsInput').addEventListener('input', function (e) {
+        const day = getDay(state.selectedDate);
+        day.steps = e.target.value.trim();
+        saveState();
+        renderDailyMetrics(day);
+      });
+
+      document.getElementById('dailyNoteInput').addEventListener('input', function (e) {
+        const day = getDay(state.selectedDate);
+        day.note = e.target.value;
+        saveState();
+      });
+
+      /* Interruptores del día */
+      ['Train', 'Free', 'Gazpacho', 'Salmorejo'].forEach(function (name) {
+        const key = name.toLowerCase();
+        document.getElementById('tgl' + name).addEventListener('click', function () {
+          const day = getDay(state.selectedDate);
+          day.flags[key] = !day.flags[key];
+          if (key === 'gazpacho' && day.flags.gazpacho) day.flags.salmorejo = false;
+          if (key === 'salmorejo' && day.flags.salmorejo) day.flags.gazpacho = false;
+          saveState();
+          render();
+        });
+      });
+
+      /* Checklist, frutas y comidas */
+      document.getElementById('dailyChecklist').addEventListener('change', function (e) {
+        const key = e.target.getAttribute('data-check');
+        if (!key) return;
+        const day = getDay(state.selectedDate);
+        day.checks[key] = e.target.checked;
+        saveState();
+        renderChecklist(day);
+      });
+
+      document.getElementById('fruitChips').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-fruit]');
+        if (!btn) return;
+        const day = getDay(state.selectedDate);
+        const fruit = btn.getAttribute('data-fruit');
+        const idx = day.selectedFruits.indexOf(fruit);
+        if (idx >= 0) day.selectedFruits.splice(idx, 1);
+        else day.selectedFruits.push(fruit);
+        saveState();
+        renderFruits(day);
+      });
+
+      document.getElementById('mealsContainer').addEventListener('click', function (e) {
+        const target = e.target.closest('[data-meal]');
+        if (!target) return;
+        const day = getDay(state.selectedDate);
+        const mealId = target.getAttribute('data-meal');
+        const type = target.getAttribute('data-type');
+        const val = target.getAttribute('data-val');
+        if (!day.selectedMeals[mealId]) day.selectedMeals[mealId] = {};
+        day.selectedMeals[mealId][type] = day.selectedMeals[mealId][type] === val ? null : val;
+        saveState();
+        renderMeals(day);
+        renderAlerts(day);
+        renderWeeklyFrequencies();
+      });
+
+      /* Eventos del Diario */
+      document.getElementById('diaryEntriesList').addEventListener('click', function (e) {
+        const openDt = e.target.getAttribute('data-open-day');
+        if (openDt) {
+          state.selectedDate = openDt;
+          render();
+          setActiveTab('hoy');
+          showToast('Abierto ' + formatHumanDate(openDt));
+          return;
+        }
+        const delDt = e.target.getAttribute('data-del-day');
+        if (delDt) {
+          delete state.days[delDt];
+          saveState();
+          render();
+          showToast('Registro del día eliminado');
+        }
+      });
+
+      /* Navegación inferior */
+      document.querySelectorAll('.nav-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setActiveTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      /* Revisiones: autorrellenar medias, guardar y copiar */
+      document.getElementById('autofillAvgBtn').addEventListener('click', function () {
+        const sortedDates = Object.keys(state.days).sort();
+        const weights = [];
+        const steps = [];
+        sortedDates.forEach(function (dt) {
+          const d = state.days[dt];
+          const w = parseFloat(String(d.weight || '').replace(',', '.'));
+          if (!isNaN(w) && w > 0) weights.push(w);
+          const s = parseInt(d.steps, 10);
+          if (!isNaN(s) && s > 0) steps.push(s);
+        });
+
+        if (!weights.length && !steps.length) {
+          showToast('No hay pesos ni pasos en el diario aún');
+          return;
+        }
+        if (weights.length) {
+          const avgW = weights.reduce(function (a, b) { return a + b; }, 0) / weights.length;
+          document.getElementById('revWeight').value = avgW.toFixed(2);
+        }
+        if (steps.length) {
+          const avgS = Math.round(steps.reduce(function (a, b) { return a + b; }, 0) / steps.length);
+          document.getElementById('revSteps').value = avgS;
+        }
+        showToast('Medias rellenadas desde el diario');
+      });
+
+      document.getElementById('saveRevBtn').addEventListener('click', function () {
+        const entry = {
+          id: Date.now(),
+          date: document.getElementById('revDate').value || getTodayStr(),
+          weight: document.getElementById('revWeight').value.trim(),
+          steps: document.getElementById('revSteps').value.trim(),
+          waist: document.getElementById('revWaist').value.trim(),
+          navel: document.getElementById('revNavel').value.trim(),
+          hip: document.getElementById('revHip').value.trim(),
+          chest: document.getElementById('revChest').value.trim(),
+          limbs: document.getElementById('revLimbs').value.trim(),
+          notes: document.getElementById('revNotes').value.trim()
+        };
+        state.revisions.unshift(entry);
+        saveState();
+        renderRevisions();
+        showToast('Revisión guardada');
+      });
+
+      document.getElementById('copyRevBtn').addEventListener('click', function () {
+        const dateVal = document.getElementById('revDate').value || getTodayStr();
+        const weightVal = document.getElementById('revWeight').value.trim() || '-';
+        const stepsVal = document.getElementById('revSteps').value.trim() || '-';
+        const waistVal = document.getElementById('revWaist').value.trim() || '-';
+        const navelVal = document.getElementById('revNavel').value.trim() || '-';
+        const hipVal = document.getElementById('revHip').value.trim() || '-';
+        const chestVal = document.getElementById('revChest').value.trim() || '-';
+        const limbsVal = document.getElementById('revLimbs').value.trim() || '-';
+        const notesVal = document.getElementById('revNotes').value.trim() || '-';
+
+        const text =
+          'REVISIÓN MESOCICLO 16 (' + formatHumanDate(dateVal) + ')\n' +
+          '• Peso en ayunas: ' + weightVal + ' kg (Base: 98,70 kg)\n' +
+          '• Media pasos/día: ' + stepsVal + '\n' +
+          '• Cintura: ' + waistVal + ' cm\n' +
+          '• Ombligo / Bajo ombligo: ' + navelVal + ' cm\n' +
+          '• Cadera glúteo / hueso: ' + hipVal + ' cm\n' +
+          '• Pecho / Espalda hombros: ' + chestVal + ' cm\n' +
+          '• Bíceps / Cuádriceps medio: ' + limbsVal + ' cm\n' +
+          '• Sensaciones dieta y entreno: ' + notesVal;
+
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Resumen copiado al portapapeles');
+        } catch (e) {
+          showToast('No se pudo copiar automáticamente');
+        }
+      });
+
+      document.getElementById('revisionsList').addEventListener('click', function (e) {
+        const idStr = e.target.getAttribute('data-del-rev');
+        if (!idStr) return;
+        const id = Number(idStr);
+        state.revisions = state.revisions.filter(function (r) { return r.id !== id; });
+        saveState();
+        renderRevisions();
+        showToast('Revisión eliminada');
+      });
+
+      /* Modales Datos y Limpiar Día */
+      const dataModal = document.getElementById('dataModal');
+      document.getElementById('dataBtn').addEventListener('click', function () {
+        dataModal.classList.remove('hidden');
+      });
+      document.getElementById('closeDataBtn').addEventListener('click', function () {
+        dataModal.classList.add('hidden');
+      });
+      dataModal.addEventListener('click', function (e) {
+        if (e.target === dataModal) dataModal.classList.add('hidden');
+      });
+
+      const resetModal = document.getElementById('resetModal');
+      document.getElementById('resetBtn').addEventListener('click', function () {
+        document.getElementById('resetDateLabel').textContent = formatHumanDate(state.selectedDate);
+        resetModal.classList.remove('hidden');
+      });
+      document.getElementById('cancelResetBtn').addEventListener('click', function () {
+        resetModal.classList.add('hidden');
+      });
+      resetModal.addEventListener('click', function (e) {
+        if (e.target === resetModal) resetModal.classList.add('hidden');
+      });
+      document.getElementById('confirmResetBtn').addEventListener('click', function () {
+        state.days[state.selectedDate] = defaultDayEntry();
+        saveState();
+        render();
+        resetModal.classList.add('hidden');
+        showToast('Día reiniciado');
+      });
+
+      /* Exportar JSON */
+      document.getElementById('exportJsonBtn').addEventListener('click', function () {
+        try {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'dieta-mesociclo-16-' + getTodayStr() + '.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('Copia JSON exportada');
+        } catch (e) {
+          showToast('Error al exportar el JSON');
+        }
+      });
+
+      /* Exportar CSV del diario */
+      document.getElementById('exportCsvBtn').addEventListener('click', function () {
+        try {
+          const dates = Object.keys(state.days)
+            .filter(function (dt) { return isDayMeaningful(state.days[dt]); })
+            .sort();
+
+          const headers = [
+            'Fecha', 'Tipo_Dia', 'Entreno_Fuerza', 'Comida_Libre', 'Gazpacho', 'Salmorejo',
+            'Peso_kg', 'Pasos', 'Fijos_Cumplidos', 'Frutas', 'Comidas_Elegidas', 'Notas'
+          ];
+
+          const rows = dates.map(function (dt) {
+            const d = state.days[dt];
+            const plan = PLANS[d.mode || 'work'];
+            const items = plan.checklist.filter(function (it) { return !it.trainOnly || d.flags.train; });
+            const doneCount = items.filter(function (it) { return !!d.checks[(d.mode || 'work') + '_' + it.id]; }).length;
+
+            const mealsSummary = [];
+            plan.meals.forEach(function (meal) {
+              const sel = d.selectedMeals && d.selectedMeals[meal.id];
+              if (!sel || (!sel.carb && !sel.prot)) return;
+              const pObj = sel.prot ? meal.proteins.find(function (p) { return p.id === sel.prot; }) : null;
+              const txt = [sel.carb, pObj ? pObj.title : ''].filter(Boolean).join(' + ');
+              mealsSummary.push(meal.title + ': ' + txt);
+            });
+
+            const cols = [
+              dt,
+              d.mode === 'off' ? 'No trabajo' : 'Trabajo',
+              d.flags.train ? 'SI' : 'NO',
+              d.flags.free ? 'SI' : 'NO',
+              d.flags.gazpacho ? 'SI' : 'NO',
+              d.flags.salmorejo ? 'SI' : 'NO',
+              d.weight || '',
+              d.steps || '',
+              doneCount + '/' + items.length,
+              (d.selectedFruits || []).join(' | '),
+              mealsSummary.join(' ; '),
+              (d.note || '').replace(/\r?\n/g, ' ')
+            ];
+
+            return cols.map(function (val) {
+              return '"' + String(val).replace(/"/g, '""') + '"';
+            }).join(';');
+          });
+
+          const csvContent = '\uFEFF' + [headers.join(';')].concat(rows).join('\n');
+          const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'dieta-mesociclo-16-historico-' + getTodayStr() + '.csv';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('Histórico CSV exportado');
+        } catch (e) {
+          showToast('Error al exportar CSV');
+        }
+      });
+
+      /* Importar JSON */
+      document.getElementById('importInput').addEventListener('change', function (ev) {
+        const file = ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          try {
+            const parsed = JSON.parse(e.target.result);
+            state = Object.assign(defaultState(), parsed);
+            if (!state.days || typeof state.days !== 'object') state.days = {};
+            saveState();
+            render();
+            dataModal.classList.add('hidden');
+            showToast('Datos importados correctamente');
+          } catch (err) {
+            showToast('El archivo JSON no es válido');
+          }
+        };
+        reader.readAsText(file);
+        ev.target.value = '';
+      });
+
+      document.getElementById('revDate').value = getTodayStr();
+      render();
+    })();
+  </script>
+</body>
+</html>
