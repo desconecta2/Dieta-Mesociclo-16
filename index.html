@@ -568,6 +568,32 @@
       margin-bottom: 2px;
     }
 
+    .meal-extra-box {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .meal-extra-box label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .meal-extra-box textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 7px 9px;
+      font-size: 12.5px;
+      font-family: inherit;
+      resize: vertical;
+    }
+
     .chip-grid {
       display: flex;
       flex-wrap: wrap;
@@ -1100,6 +1126,7 @@
       const STORAGE_KEY = 'dieta_mesociclo_16_v2';
       const LEGACY_KEY = 'dieta_mesociclo_16_v1';
       const BASE_WEIGHT = 98.70;
+      const STEPS_GOAL = 10000;
       const CYCLE_START = '2026-12-04';
       const REV_1_DATE = '2026-12-14';
       const REV_2_DATE = '2026-12-24';
@@ -1323,7 +1350,11 @@
                 '70g fideos de garbanzos', '200g guisantes + 20g arroz'
               ],
               proteins: buildProteinOptions('la comida de medio día'),
-              footerNote: 'Postre incluido: 1 yogur de proteínas Mercadona.'
+              yogurToggle: {
+                id: 'yogur_proteinas_cena',
+                title: 'Postre · 1 yogur de proteínas (Mercadona)',
+                text: '1 yogur de proteínas Mercadona'
+              }
             }
           ]
         }
@@ -1363,6 +1394,7 @@
           checks: {},
           selectedFruits: [],
           selectedMeals: {},
+          mealNotes: {},
           note: ''
         };
       }
@@ -1424,6 +1456,7 @@
         if (!d.checks) d.checks = {};
         if (!Array.isArray(d.selectedFruits)) d.selectedFruits = [];
         if (!d.selectedMeals) d.selectedMeals = {};
+        if (!d.mealNotes) d.mealNotes = {};
         return d;
       }
 
@@ -1431,14 +1464,17 @@
         if (!d) return false;
         const hasChecks = Object.values(d.checks || {}).some(Boolean);
         const hasMeals = Object.values(d.selectedMeals || {}).some(function (m) {
-          return m && (m.carb || m.prot);
+          return m && (m.carb || m.prot || m.yogur);
+        });
+        const hasMealNotes = Object.values(d.mealNotes || {}).some(function (txt) {
+          return String(txt || '').trim() !== '';
         });
         const hasFruits = (d.selectedFruits || []).length > 0;
         const hasWeight = String(d.weight || '').trim() !== '';
         const hasSteps = String(d.steps || '').trim() !== '';
         const hasNote = String(d.note || '').trim() !== '';
         const hasSpecialFlags = !!(d.flags && (d.flags.free || d.flags.gazpacho || d.flags.salmorejo || d.flags.train === false));
-        return hasChecks || hasMeals || hasFruits || hasWeight || hasSteps || hasNote || hasSpecialFlags;
+        return hasChecks || hasMeals || hasMealNotes || hasFruits || hasWeight || hasSteps || hasNote || hasSpecialFlags;
       }
 
       function saveState() {
@@ -1587,14 +1623,14 @@
         const sBadge = document.getElementById('stepsGoalBadge');
         const sHint = document.getElementById('stepsHint');
         if (!isNaN(sNum) && sNum > 0) {
-          if (sNum >= 10000) {
+          if (sNum >= STEPS_GOAL) {
             sBadge.textContent = 'OK';
             sBadge.style.color = 'var(--accent)';
             sHint.textContent = 'Objetivo cumplido (≥ 10.000)';
             sHint.classList.add('good');
           } else {
-            const left = 10000 - sNum;
-            sBadge.textContent = Math.round((sNum / 10000) * 100) + '%';
+            const left = STEPS_GOAL - sNum;
+            sBadge.textContent = Math.round((sNum / STEPS_GOAL) * 100) + '%';
             sBadge.style.color = 'var(--amber)';
             sHint.textContent = 'Faltan ' + left.toLocaleString('es-ES') + ' pasos';
             sHint.classList.remove('good');
@@ -1749,6 +1785,7 @@
         const cardsHtml = plan.meals.map(function (meal) {
           const sel = day.selectedMeals[meal.id] || {};
           const noDinnerCarbs = meal.suppressCarbsOnRest && !day.flags.train;
+          const extraNoteVal = day.mealNotes[meal.id] || '';
 
           const matchedCarbs = (meal.carbs && !noDinnerCarbs)
             ? meal.carbs.filter(function (c) { return matchesSearch(c, normQ); })
@@ -1758,7 +1795,10 @@
             return matchesSearch(p.title + ' ' + p.text + ' ' + (p.warn || ''), normQ);
           });
 
-          const mealMatchCount = matchedCarbs.length + matchedProteins.length;
+          const yogurMatches = (meal.yogurToggle && matchesSearch(meal.yogurToggle.title + ' ' + meal.yogurToggle.text, normQ)) ? 1 : 0;
+          const noteMatches = (extraNoteVal && matchesSearch(extraNoteVal, normQ)) ? 1 : 0;
+
+          const mealMatchCount = matchedCarbs.length + matchedProteins.length + yogurMatches + noteMatches;
           if (normQ) {
             totalMatches += mealMatchCount;
             if (mealMatchCount === 0) return '';
@@ -1801,9 +1841,26 @@
               }).join('');
           }
 
+          let yogurHtml = '';
+          if (meal.yogurToggle && (!normQ || yogurMatches > 0)) {
+            const yogurActive = !!sel.yogur;
+            yogurHtml =
+              '<div class="section-lbl">Postre opcional</div>' +
+              '<div class="option-card ' + (yogurActive ? 'selected' : '') + '" data-meal="' + meal.id + '" data-type="yogur" data-val="1">' +
+                '<div class="option-title">' + (yogurActive ? '✓ ' : '') + highlightText(meal.yogurToggle.title, rawQ) + (yogurActive ? ' (Marcado)' : ' (Desmarcado)') + '</div>' +
+                '<div>' + highlightText(meal.yogurToggle.text, rawQ) + '</div>' +
+              '</div>';
+          }
+
+          const extraFieldHtml =
+            '<div class="meal-extra-box">' +
+              '<label for="mealNote_' + meal.id + '">Otra comida / ajuste libre en esta toma</label>' +
+              '<textarea id="mealNote_' + meal.id + '" rows="2" data-meal-note="' + meal.id + '" placeholder="Si hoy has hecho otra cosa distinta a las opciones, anótala aquí...">' + escapeHtml(extraNoteVal) + '</textarea>' +
+            '</div>';
+
           const badge = normQ
             ? '<span class="badge ok">' + mealMatchCount + (mealMatchCount === 1 ? ' opción' : ' opciones') + '</span>'
-            : ((sel.carb || sel.prot) ? '<span class="badge ok">Elegido</span>' : '<span class="badge">Pendiente</span>');
+            : ((sel.carb || sel.prot || sel.yogur || extraNoteVal.trim()) ? '<span class="badge ok">Elegido</span>' : '<span class="badge">Pendiente</span>');
 
           return (
             '<div class="card">' +
@@ -1816,7 +1873,8 @@
                 freeWarnHtml +
                 carbsHtml +
                 protsHtml +
-                (meal.footerNote ? '<div class="alert info">' + meal.footerNote + '</div>' : '') +
+                yogurHtml +
+                extraFieldHtml +
               '</div>' +
             '</div>'
           );
@@ -1842,7 +1900,15 @@
               '<div style="font-size:12.5px; color:var(--muted);">Prueba con otro alimento o cambia entre Días que trabajas y Días que NO trabajas.</div>' +
             '</div>';
         } else {
+          const prevFocused = document.activeElement && document.activeElement.getAttribute('data-meal-note');
           document.getElementById('mealsContainer').innerHTML = cardsHtml;
+          if (prevFocused) {
+            const restored = document.querySelector('[data-meal-note="' + prevFocused + '"]');
+            if (restored) {
+              restored.focus();
+              restored.setSelectionRange(restored.value.length, restored.value.length);
+            }
+          }
         }
       }
 
@@ -1928,11 +1994,16 @@
           const mealLines = [];
           plan.meals.forEach(function (meal) {
             const sel = d.selectedMeals && d.selectedMeals[meal.id];
-            if (!sel || (!sel.carb && !sel.prot)) return;
-            const pObj = sel.prot ? meal.proteins.find(function (p) { return p.id === sel.prot; }) : null;
+            const extraTxt = (d.mealNotes && d.mealNotes[meal.id]) ? d.mealNotes[meal.id].trim() : '';
+            const hasYogur = !!(sel && sel.yogur && meal.yogurToggle);
+            if (!sel && !extraTxt && !hasYogur) return;
+            const pObj = (sel && sel.prot) ? meal.proteins.find(function (p) { return p.id === sel.prot; }) : null;
             const parts = [];
-            if (sel.carb) parts.push(sel.carb);
+            if (sel && sel.carb) parts.push(sel.carb);
             if (pObj) parts.push(pObj.title.replace(/^Alt\.\s*\d+\s*·\s*/, ''));
+            if (hasYogur) parts.push('+ 1 yogur proteínas');
+            if (extraTxt) parts.push('[' + extraTxt.replace(/\r?\n/g, ' / ') + ']');
+            if (!parts.length) return;
             mealLines.push('<div><strong>' + escapeHtml(meal.title.split('(')[0].trim()) + ':</strong> ' + escapeHtml(parts.join(' + ')) + '</div>');
           });
 
@@ -2040,14 +2111,16 @@
           const mealParts = [];
           plan.meals.forEach(function (meal) {
             const sel = d.selectedMeals && d.selectedMeals[meal.id];
-            if (!sel) return;
-            if (sel.carb) {
+            const extraTxt = (d.mealNotes && d.mealNotes[meal.id]) ? d.mealNotes[meal.id].trim() : '';
+            const hasYogur = !!(sel && sel.yogur && meal.yogurToggle);
+            if (!sel && !extraTxt && !hasYogur) return;
+            if (sel && sel.carb) {
               const normCarb = normalizeText(sel.carb);
               if (normCarb.indexOf('legumbre') !== -1 || normCarb.indexOf('lenteja') !== -1 || normCarb.indexOf('garbanzo') !== -1) {
                 legumesCount++;
               }
             }
-            if (sel.prot) {
+            if (sel && sel.prot) {
               const pObj = meal.proteins.find(function (p) { return p.id === sel.prot; });
               if (pObj) {
                 if (pObj.tag === 'azul') blueFishCount++;
@@ -2055,11 +2128,15 @@
                 if (pObj.tag === 'marisco') seafoodCount++;
               }
             }
-            if (sel.carb || sel.prot) {
-              const pTitle = sel.prot
-                ? (meal.proteins.find(function (p) { return p.id === sel.prot; }) || { title: '' }).title.replace(/^Alt\.\s*\d+\s*·\s*/, '')
-                : '';
-              const detail = [sel.carb, pTitle].filter(Boolean).join(' + ');
+            const pTitle = (sel && sel.prot)
+              ? (meal.proteins.find(function (p) { return p.id === sel.prot; }) || { title: '' }).title.replace(/^Alt\.\s*\d+\s*·\s*/, '')
+              : '';
+            const combo = [(sel && sel.carb), pTitle].filter(Boolean).join(' + ');
+            const extras = [];
+            if (hasYogur) extras.push('1 yogur proteínas');
+            if (extraTxt) extras.push(extraTxt.replace(/\r?\n/g, ' / '));
+            const detail = [combo, extras.length ? '(' + extras.join(' | ') + ')' : ''].filter(Boolean).join(' ');
+            if (detail) {
               mealParts.push('    · ' + meal.title.split('(')[0].trim() + ': ' + detail);
             }
           });
@@ -2174,6 +2251,32 @@
           const noteMatch = line.match(/^\s*·\s*Notas:\s*(.+)$/);
           if (noteMatch) {
             currentDay.note = noteMatch[1].trim();
+            return;
+          }
+
+          const mealLineMatch = line.match(/^\s*·\s*([^:]+):\s*(.+)$/);
+          if (mealLineMatch) {
+            const mealNameNorm = normalizeText(mealLineMatch[1].trim());
+            const contentStr = mealLineMatch[2].trim();
+            const plan = PLANS[currentDay.mode || 'work'];
+            const matchedMeal = plan.meals.find(function (m) {
+              return normalizeText(m.title).indexOf(mealNameNorm) === 0;
+            });
+            if (matchedMeal) {
+              if (contentStr.indexOf('1 yogur proteínas') !== -1) {
+                if (!currentDay.selectedMeals[matchedMeal.id]) currentDay.selectedMeals[matchedMeal.id] = {};
+                currentDay.selectedMeals[matchedMeal.id].yogur = true;
+              }
+              const parenMatch = contentStr.match(/\(([^)]+)\)\s*$/);
+              if (parenMatch) {
+                const extraParts = parenMatch[1].split('|').map(function (s) { return s.trim(); }).filter(function (s) {
+                  return s && s !== '1 yogur proteínas';
+                });
+                if (extraParts.length) {
+                  currentDay.mealNotes[matchedMeal.id] = extraParts.join('\n');
+                }
+              }
+            }
           }
         });
 
@@ -2293,6 +2396,11 @@
       document.getElementById('dailyStepsInput').addEventListener('input', function (e) {
         const day = getDay(state.selectedDate);
         day.steps = e.target.value.trim();
+        const sNum = parseInt(day.steps, 10);
+        if (!isNaN(sNum) && sNum >= STEPS_GOAL) {
+          day.checks[(day.mode || 'work') + '_pasos'] = true;
+          renderChecklist(day);
+        }
         saveState();
         renderDailyMetrics(day);
       });
@@ -2344,11 +2452,23 @@
         const type = target.getAttribute('data-type');
         const val = target.getAttribute('data-val');
         if (!day.selectedMeals[mealId]) day.selectedMeals[mealId] = {};
-        day.selectedMeals[mealId][type] = day.selectedMeals[mealId][type] === val ? null : val;
+        if (type === 'yogur') {
+          day.selectedMeals[mealId].yogur = !day.selectedMeals[mealId].yogur;
+        } else {
+          day.selectedMeals[mealId][type] = day.selectedMeals[mealId][type] === val ? null : val;
+        }
         saveState();
         renderMeals(day);
         renderAlerts(day);
         renderWeeklyFrequencies();
+      });
+
+      document.getElementById('mealsContainer').addEventListener('input', function (e) {
+        const mealId = e.target.getAttribute('data-meal-note');
+        if (!mealId) return;
+        const day = getDay(state.selectedDate);
+        day.mealNotes[mealId] = e.target.value;
+        saveState();
       });
 
       document.getElementById('diaryEntriesList').addEventListener('click', function (e) {
