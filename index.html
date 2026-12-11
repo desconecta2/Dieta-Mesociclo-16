@@ -1995,7 +1995,8 @@
             if (sel && sel.carb) parts.push(sel.carb);
             if (pObj) parts.push(pObj.title.replace(/^Alt\.\s*\d+\s*·\s*/, ''));
             if (hasYogur) parts.push('+ 1 yogur proteínas');
-            if (extraTxt) parts.push('[' + extraTxt.replace(/?
+            if (extraTxt) parts.push('[' + extraTxt.replace(/
+?
 /g, ' / ') + ']');
             if (!parts.length) return;
             mealLines.push('<div><strong>' + escapeHtml(meal.title.split('(')[0].trim()) + ':</strong> ' + escapeHtml(parts.join(' + ')) + '</div>');
@@ -2127,7 +2128,8 @@
             const combo = [(sel && sel.carb), pTitle].filter(Boolean).join(' + ');
             const extras = [];
             if (hasYogur) extras.push('1 yogur proteínas');
-            if (extraTxt) extras.push(extraTxt.replace(/?
+            if (extraTxt) extras.push(extraTxt.replace(/
+?
 /g, ' / '));
             const detail = [combo, extras.length ? '(' + extras.join(' | ') + ')' : ''].filter(Boolean).join(' ');
             if (detail) {
@@ -2156,7 +2158,8 @@
             lines = lines.concat(mealParts);
           }
           if (d.note && d.note.trim()) {
-            lines.push('    · Notas: ' + d.note.trim().replace(/?
+            lines.push('    · Notas: ' + d.note.trim().replace(/
+?
 /g, ' '));
           }
           return lines.join('
@@ -2214,7 +2217,8 @@
       }
 
       function parseAndImportTxtReport(txtContent) {
-        const lines = String(txtContent || '').split(/?
+        const lines = String(txtContent || '').split(/
+?
 /);
         let currentDay = null;
         let importedCount = 0;
