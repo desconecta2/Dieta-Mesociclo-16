@@ -1995,7 +1995,8 @@
             if (sel && sel.carb) parts.push(sel.carb);
             if (pObj) parts.push(pObj.title.replace(/^Alt\.\s*\d+\s*·\s*/, ''));
             if (hasYogur) parts.push('+ 1 yogur proteínas');
-            if (extraTxt) parts.push('[' + extraTxt.replace(/\r?\n/g, ' / ') + ']');
+            if (extraTxt) parts.push('[' + extraTxt.replace(/?
+/g, ' / ') + ']');
             if (!parts.length) return;
             mealLines.push('<div><strong>' + escapeHtml(meal.title.split('(')[0].trim()) + ':</strong> ' + escapeHtml(parts.join(' + ')) + '</div>');
           });
@@ -2126,8 +2127,7 @@
             const combo = [(sel && sel.carb), pTitle].filter(Boolean).join(' + ');
             const extras = [];
             if (hasYogur) extras.push('1 yogur proteínas');
-            if (extraTxt) extras.push(extraTxt.replace(/
-?
+            if (extraTxt) extras.push(extraTxt.replace(/?
 /g, ' / '));
             const detail = [combo, extras.length ? '(' + extras.join(' | ') + ')' : ''].filter(Boolean).join(' ');
             if (detail) {
@@ -2156,8 +2156,7 @@
             lines = lines.concat(mealParts);
           }
           if (d.note && d.note.trim()) {
-            lines.push('    · Notas: ' + d.note.trim().replace(/
-?
+            lines.push('    · Notas: ' + d.note.trim().replace(/?
 /g, ' '));
           }
           return lines.join('
@@ -2215,8 +2214,7 @@
       }
 
       function parseAndImportTxtReport(txtContent) {
-        const lines = String(txtContent || '').split(/
-?
+        const lines = String(txtContent || '').split(/?
 /);
         let currentDay = null;
         let importedCount = 0;
@@ -2553,14 +2551,22 @@
         const notesVal = document.getElementById('revNotes').value.trim() || '-';
 
         const text =
-          'REVISIÓN MESOCICLO 16 (' + formatHumanDate(dateVal) + ')\n' +
-          '• Peso en ayunas: ' + weightVal + ' kg (Base: 98,70 kg)\n' +
-          '• Media pasos/día: ' + stepsVal + '\n' +
-          '• Cintura: ' + waistVal + ' cm\n' +
-          '• Ombligo / Bajo ombligo: ' + navelVal + ' cm\n' +
-          '• Cadera glúteo / hueso: ' + hipVal + ' cm\n' +
-          '• Pecho / Espalda hombros: ' + chestVal + ' cm\n' +
-          '• Bíceps / Cuádriceps medio: ' + limbsVal + ' cm\n' +
+          'REVISIÓN MESOCICLO 16 (' + formatHumanDate(dateVal) + ')
+' +
+          '• Peso en ayunas: ' + weightVal + ' kg (Base: 98,70 kg)
+' +
+          '• Media pasos/día: ' + stepsVal + '
+' +
+          '• Cintura: ' + waistVal + ' cm
+' +
+          '• Ombligo / Bajo ombligo: ' + navelVal + ' cm
+' +
+          '• Cadera glúteo / hueso: ' + hipVal + ' cm
+' +
+          '• Pecho / Espalda hombros: ' + chestVal + ' cm
+' +
+          '• Bíceps / Cuádriceps medio: ' + limbsVal + ' cm
+' +
           '• Sensaciones dieta y entreno: ' + notesVal;
 
         copyPlainText(text, 'Resumen copiado al portapapeles');
