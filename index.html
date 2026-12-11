@@ -1995,7 +1995,7 @@
             if (sel && sel.carb) parts.push(sel.carb);
             if (pObj) parts.push(pObj.title.replace(/^Alt\.\s*\d+\s*·\s*/, ''));
             if (hasYogur) parts.push('+ 1 yogur proteínas');
-            if (extraTxt) parts.push('[' + extraTxt.replace(//g, ' / ') + ']');
+            if (extraTxt) parts.push('[' + extraTxt.replace(/\r?\n/g, ' / ') + ']');
             if (!parts.length) return;
             mealLines.push('<div><strong>' + escapeHtml(meal.title.split('(')[0].trim()) + ':</strong> ' + escapeHtml(parts.join(' + ')) + '</div>');
           });
